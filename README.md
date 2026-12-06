@@ -1,6 +1,6 @@
 # Platinum Guide Generator
 
-**PlayStation platinum trophy roadmaps for PS4 and PS5 games.** Pick a game, or paste your own trophy list, and get a staged plan with missable warnings, a checklist that remembers your progress, and an hours estimate that updates as you tick things off.
+**PlayStation platinum trophy roadmaps for PS4 and PS5 games.** Each game gets a written player guide in our own words: an overview, a step-by-step roadmap, every missable with when and how to avoid it, tips for the tricky trophies and a common-mistakes box. A checklist remembers your progress, and a **Write your own guide** mode lets you make and export one for any game.
 
 **Live site:** https://bigo47025.github.io/platinum-guide-generator/
 
@@ -10,40 +10,39 @@
 
 ## What you get
 
-- **Five seeded PlayStation games**, each with a platinum: **Elden Ring** (the showcase), God of War (2018), Marvel's Spider-Man, Ghost of Tsushima and Grand Theft Auto V.
-- **Trophy counts by tier**: Platinum, Gold, Silver and Bronze, with tier colors and icons.
-- **Five stages** per roadmap: Prep, Story run, Missables, Cleanup and Grind.
-- **Missable flags** on anything that can lock a trophy, plus `GRIND`, `SPOILER` and `ONLINE` chips.
-- **Checklist with saved progress** (in your browser's localStorage, never sent anywhere), per-stage progress bars, a progress ring and "hours left".
-- **Estimated difficulty (1 to 10) and hours.** These are our own rough estimates.
-- **Spoiler-safe notes**: notes on spoiler-tagged tasks stay blurred until you click them.
-- **Build your own**: paste a trophy list and it is sorted into stages for you.
-- **Print it, copy it, keep it**: a print stylesheet, Copy Markdown, Save `.md`, and Export/Import `.json`.
+- **Five seeded PlayStation games**, each with a platinum: **Elden Ring** (the deep showcase), God of War (2018), Marvel's Spider-Man, Ghost of Tsushima and Grand Theft Auto V.
+- **A real written guide per game**: overview (difficulty, hours, playthroughs, online needs), "Before you start" warnings, a staged roadmap with a *When* line on every missable, a "Missables at a glance" box, tips for the tricky trophies, and a Common mistakes box.
+- **Elden Ring in depth**: the three endings and how to get them all in one New Game+ cycle with a save backup, the nine legendary armaments, six ashen remains, seven sorceries and incantations, eight talismans, the 30 boss trophies by region, a missable-timing table and a New Game+ plan.
+- **Write your own guide**: a form for any PS4/PS5 game, in the same format. Export as Markdown, print it, save it as JSON, or edit it later.
+- **Trophy tiers** (Platinum, Gold, Silver, Bronze) with our own icons and colors.
+- **Checklist with saved progress** (localStorage only, never sent anywhere), per-stage progress bars, a progress ring and "hours left".
+- **Spoiler-safe notes**, hide-completed, titles-only, a print stylesheet, Copy Markdown and Save `.md`.
 
-| Missables, with spoilers blurred | Build your own |
+![The guide panels: warnings, navigation and missables at a glance](docs/guide.png)
+
+| Trophy tips | Elden Ring deep dive |
 |---|---|
-| ![Missables stage](docs/missables.png) | ![Builder dialog](docs/builder.png) |
+| ![Trophy tips and common mistakes](docs/tips.png) | ![Legendary armaments](docs/deep.png) |
+
+| Write your own guide | On a phone |
+|---|---|
+| ![Builder dialog](docs/builder.png) | ![Mobile layout](docs/mobile.png) |
 
 ![Progress ring and hours left after ticking a few tasks](docs/progress.png)
 
-## Build your own roadmap
+## Write your own guide
 
-One task per line:
-
-```
-stage: Task title | note | hours  #missable #grind #spoiler #online
-```
-
-- Stages: `prep`, `story`, `missable`, `cleanup`, `grind`. With no stage, a line goes to Cleanup, or to Missables or Grind if it carries that tag.
-- Notes and hours are optional. Hours default to 1 (2 for grind).
-- Example:
+Open **+ Write your own guide** and fill in what you know; only one roadmap line is required. Roadmap lines look like this:
 
 ```
-prep: Check which difficulty the trophies need | Some games lock trophies to one setting | 0.2
-story: Finish the campaign | Take your time | 12
-Don't skip the secret ending #missable | It only appears once per save | 1
-Win 25 ranked matches #grind #online | About an hour a night | 10
+[stage:] title | note | hours | when  #missable #grind #spoiler #online
 ```
+
+- Stages: `prep`, `story`, `missable`, `cleanup`, `grind`. With no stage, a line goes to Cleanup, or to Missables or Grind if it carries that tag. Anything in the Missables stage is flagged as missable.
+- Warnings, one per line: start with `missable:` or `info:`.
+- Trophy tips: `Trophy name | p/g/s/b | tip` (the tier letter is optional).
+- Extra sections: `## Title`, an intro line, then `- heading | text` lines.
+- **Fill an example** shows every field.
 
 ## Run it
 
@@ -58,26 +57,27 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Tests
 
 ```bash
-node tests/roadmap.test.js          # 11 unit tests for the core logic, no install needed
+node tests/roadmap.test.js          # 17 unit tests for the core logic and the guide data, no install needed
 npm i puppeteer-core                # for the browser test, plus a local Chrome
 node tests/browser.test.js http://localhost:8000/
 ```
 
-The browser test covers game switching, saved progress across reloads, spoiler-safe mode, hide-completed, the Markdown export, the custom builder (create, persist, delete), the platinum state at 100%, reset, the print layout and PDF, and checks that there are no console errors.
+The unit tests also check the guide data (every game has warnings, tips and mistakes; Elden Ring's list counts; the 30 boss names) and `buildGuide`. The browser test covers game switching, saved progress, spoiler-safe mode, the guide panels, nav links, writing, editing, exporting and deleting your own guide, the platinum state at 100%, reset, the print layout, and console errors.
 
 ## How it is organised
 
 | File | What it does |
 |---|---|
-| `roadmap.js` | Core logic with no DOM: progress, difficulty labels, text parsing, Markdown export. Also runs in Node. |
-| `games.js` | The five seeded games. Every word is original. |
+| `roadmap.js` | Core logic with no DOM: progress, text parsers, `buildGuide`, Markdown export. Also runs in Node. |
+| `games.js` | The five seeded games: trophy counts and the staged roadmap. |
+| `guides.js` | The written guide content: warnings, trophy tips, common mistakes, deep-dive sections. |
 | `app.js` | The interface and localStorage. |
 | `index.html`, `styles.css` | The page, tier icons and print stylesheet. |
 | `tests/` | Unit and browser tests. |
 
-## About the data
+## About the data and sources
 
-Trophy counts and "can this be missed" facts were cross-checked against community trophy lists and guides, then written up in our own words. Trophy rules can change with patches, and difficulty and time are estimates, so **always confirm on your own console's trophy list**. Corrections welcome via an issue.
+Trophy lists and "can this be missed" facts were cross-checked against several public community resources, then written up in our own words (no text copied). Elden Ring: Fextralife's trophy list, Eldenpedia, PowerPyx, GameSpot, SteelSeries and Game8 guides. GTA V: PlayStationTrophies.org and PowerPyx. The other games: PSNProfiles, PowerPyx and PlayStationTrophies.org guides. Trophy rules can change with patches, and **difficulty and time are our own estimates**, so always confirm on your console's trophy list. Corrections welcome via an issue.
 
 ## License
 

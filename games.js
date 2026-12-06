@@ -6,55 +6,56 @@ window.PGG_GAMES = [
   id: "elden-ring", title: "Elden Ring", platform: "PS4 / PS5", accent: "#e3b341", showcase: true,
   difficulty: 6, hours: [70, 110], minPlaythroughs: "1 with a cloud-save backup, otherwise 3", online: false,
   trophies: { p: 1, g: 3, s: 14, b: 24 }, missables: 5,
-  summary: "No trophy needs a high skill ceiling, but the list is long and a few choices can lock you out. Plan the three endings early, keep one helper character alive, and pick up one weapon before a point of no return.",
+  summary: "The list is long rather than punishing. You need 30 boss kills, four collection trophies and the three endings, and every one of them can be done in a single playthrough if you back up your save before the final choice and grab one spear before the capital falls.",
   stages: [
     { kind: "prep", tasks: [
-      { id: "p1", title: "Check your save safety net", hours: 0.1, tags: [], note: "The three ending trophies each need their own ending. With PS Plus you can upload your save to the cloud and pull it back down to try another ending. Without it, plan on three separate playthroughs." },
-      { id: "p2", title: "Pick a forgiving build", hours: 0.5, tags: [], note: "Any starting class can reach the platinum. A sturdy shield and summoned spirit helpers smooth out most bosses early on, and you can respec once you reach a certain point in the story." },
-      { id: "p3", title: "Know your online fallback", hours: 0.1, tags: ["online"], note: "Online play is not required. It is only a backup if you miss one particular legendary weapon (see Missables), because another player can drop it for you." }
+      { id: "p1", title: "Set up a save safety net", hours: 0.1, tags: [], note: "Each ending trophy needs its own ending, and a save can only take one. A PlayStation Plus cloud upload (PS4 and PS5) or a USB stick (PS4 only) lets you restore the save and take the next ending. Turn off automatic save syncing first so the cloud copy is not overwritten." },
+      { id: "p2", title: "Pick a forgiving build", hours: 0.5, tags: [], note: "Nothing on the list asks for a particular class. A ranged caster keeps distance from bosses, and summoned spirit helpers soften many fights. Levels are free to raise, so over-levelling is a valid way to cope with a hard boss." },
+      { id: "p3", title: "Know the online fallback", hours: 0.1, tags: ["online"], note: "Online is never required. Other players can drop legendary armaments and talismans to you, which is a rescue if you miss one. Legendary ashen remains and spells cannot be given, so you must find those yourself." }
     ]},
-    { kind: "story", tasks: [
-      { id: "s1", title: "Limgrave, then clear Stormveil Castle", hours: 6, tags: [], note: "Level a bit in the opening region, then fight through the castle. Take your time here and learn how stamina and rolling work." },
-      { id: "s2", title: "Defeat Godrick", hours: 1, tags: [], note: "The first required demigod boss. A trophy for the kill and a Great Rune for your trouble." },
-      { id: "s3", title: "Liurnia of the Lakes and the Academy", hours: 8, tags: [], note: "A big open region and a wizard school. The boss at the end of the school also opens up the ability to respec your build." },
-      { id: "s4", title: "Defeat Radahn", hours: 2, tags: [], note: "A huge duel in the Caelid wastes. Summon helpers, bring ranged damage, and expect a few retries." },
-      { id: "s5", title: "Altus Plateau and the capital, Leyndell", hours: 8, tags: [], note: "The mid-game hub. Before you leave it for good, read the Missables section." },
-      { id: "s6", title: "Defeat Morgott", hours: 1.5, tags: [], note: "Guards the capital's inner gate. A required demigod trophy." },
-      { id: "s7", title: "Mountaintops of the Giants and the Fire Giant", hours: 5, tags: ["spoiler"], note: "The last big step before the world changes. Burning the Erdtree later transforms the capital, which is exactly why you grab your missable weapon first." },
-      { id: "s8", title: "Crumbling Farum Azula and Maliketh", hours: 4, tags: [], note: "A floating ruin with some of the toughest enemies in the story. The boss at the top earns its own trophy." },
-      { id: "s9", title: "Defeat Hoarah Loux", hours: 2, tags: ["spoiler"], note: "The last boss fight of the main route. Back up your save once he falls (see Missables)." },
-      { id: "s10", title: "Elden Lord ending", hours: 0.3, tags: [], note: "The default ending, and the easiest of the three." },
-      { id: "s11", title: "Age of the Stars ending", hours: 0.2, tags: ["spoiler"], note: "Needs a specific side quest finished before the last fight. The steps are in Missables." },
-      { id: "s12", title: "Lord of the Frenzied Flame ending", hours: 1.5, tags: ["spoiler"], note: "Needs a detour into the underground area beneath the capital, and a deliberate choice there." }
+    { kind: "story", blurb: "A route that picks up every boss trophy at its first natural chance, so the cleanup list stays short. Order inside a region is flexible.", tasks: [
+      { id: "s1", title: "Limgrave: Margit and Leonine Misbegotten", hours: 7, tags: [], note: "Explore the first regions, find flask upgrades, then beat Margit, the Fell Omen at the Stormveil gate. Leonine Misbegotten waits in Castle Morne on the Weeping Peninsula and drops a legendary armament, so take him down early." },
+      { id: "s2", title: "Stormveil Castle and Godrick; restore a Great Rune", hours: 5, tags: [], note: "Godrick is the first Shardbearer and gives a Great Rune. Restoring a Great Rune at a Divine Tower is its own trophy, and you will also reach Roundtable Hold, another trophy, once Melina invites you from a site of grace." },
+      { id: "s3", title: "Academy of Raya Lucaria: Red Wolf and Rennala", hours: 7, tags: [], note: "Grab the Academy Glintstone Key to open the gate. Two boss trophies live inside: the Red Wolf of Radagon and Rennala, Queen of the Full Moon. Caria Manor, next on the route, holds Royal Knight Loretta." },
+      { id: "s4", title: "Caria Manor: Royal Knight Loretta, plus a legendary sword", hours: 2.5, tags: [], note: "Loretta is a boss trophy. The Sword of Night and Flame sits in a chest in a locked room reached from above, which makes it a legendary armament you can claim on the way." },
+      { id: "s5", title: "Redmane Castle: Shardbearer Radahn", hours: 3.5, tags: [], note: "A large open fight. In the castle plaza, the Misbegotten Warrior and Crucible Knight drop the Ruins Greatsword, another legendary armament." },
+      { id: "s6", title: "Underground: Siofra River, Nokron, Ainsel River, Lake of Rot", hours: 8, tags: [], note: "A chain of hidden regions with six boss trophies: Mimic Tear, Valiant Gargoyles, Ancestor Spirit, Regal Ancestor Spirit, Dragonkin Soldier of Nokstella and Astel. It also holds several legendary items, listed in the deep-dive sections." },
+      { id: "s7", title: "Altus Plateau: Elemer, Rykard, Godskin Noble, Makar", hours: 8, tags: [], note: "Elemer of the Briar waits in the Shaded Castle and drops the Marais Executioner's Sword. Volcano Manor on Mt. Gelmir has two more trophies, Shardbearer Rykard and Godskin Noble. Magma Wyrm Makar lives in the Ruin-Strewn Precipice." },
+      { id: "s8", title: "Leyndell: Godfrey and Morgott, and pick up Bolt of Gransax", hours: 6, tags: ["missable"], when: "Before defeating Maliketh in Crumbling Farum Azula.", note: "Godfrey the First Lord guards the Erdtree Sanctuary and Shardbearer Morgott is the last fight of the capital. Collect Bolt of Gransax from the golden spear before leaving for the Mountaintops; see Missables." },
+      { id: "s9", title: "Mountaintops of the Giants: Commander Niall and the Fire Giant", hours: 5, tags: ["spoiler"], note: "Castle Sol has Commander Niall and a chest with the Eclipse Shotel. The Fire Giant opens the way to the Forge of the Giants, where Melina's talk sets the Erdtree alight and gives the Erdtree Aflame trophy." },
+      { id: "s10", title: "Crumbling Farum Azula: Godskin Duo, Maliketh, Placidusax", hours: 6, tags: ["spoiler"], note: "The Godskin Duo and Maliketh the Black Blade are on the main path, and Dragonlord Placidusax is a hidden boss in the same ruin. The invader Bernahl near the end drops the Devourer's Scepter. Beating Maliketh turns Leyndell into the Ashen Capital." },
+      { id: "s11", title: "Ashen Capital: Hoarah Loux, then the final boss", hours: 3, tags: ["spoiler"], note: "Hoarah Loux the Warrior is a silver trophy. The final fight follows him. Do not touch the statue afterwards before you read the Endings section." },
+      { id: "s12", title: "Elden Lord ending", hours: 0.3, tags: [], note: "The default ending. Back up your save first, then interact with the statue after the final boss." },
+      { id: "s13", title: "Age of the Stars ending", hours: 0.3, tags: ["spoiler"], note: "Restore the backup, then use Ranni's summon sign near the fractured grace. It exists only if you finished her questline and she is alive." },
+      { id: "s14", title: "Lord of the Frenzied Flame ending", hours: 1, tags: ["spoiler"], note: "Restore the backup again, take the Three Fingers' flame in the Subterranean Shunning-Grounds, then finish the game and accept the ending at the statue." }
     ]},
-    { kind: "missables", blurb: "Five things can cost you a trophy or a whole playthrough. Skim these before the capital burns.", tasks: [
-      { id: "m1", title: "Grab the Bolt of Gransax before the capital changes", hours: 0.5, tags: ["missable"], note: "This legendary spear sits in the capital. Once the Erdtree burns, you cannot get it yourself, and the legendary weapons trophy depends on it. Another player can still drop one for you." },
-      { id: "m2", title: "Do not kill Fia, the Deathbed Companion", hours: 0, tags: ["missable"], note: "She is the only way into the area where one required boss lives. If she dies first, that boss trophy is gone for the playthrough." },
-      { id: "m3", title: "Finish Ranni's quest, and never hand over the Amber Draught", hours: 3, tags: ["missable", "spoiler"], note: "The Age of the Stars ending and one legendary weapon both run through her questline. Giving her the potion from another character's quest locks her out." },
-      { id: "m4", title: "Skip the Needle after taking the Frenzied Flame", hours: 0, tags: ["missable", "spoiler"], note: "Using the Needle in the dragon's arena after taking the flame cancels that ending for the rest of the save." },
-      { id: "m5", title: "Back up your save before the final choice", hours: 0.1, tags: ["missable"], note: "You get one ending per save. Upload to the cloud or copy your save right after the last boss, then restore it to take each ending in turn." }
+    { kind: "missables", blurb: "Five things can cost you a trophy or force a replay. Read these before you leave Leyndell and again before the final fight.", tasks: [
+      { id: "m1", title: "Collect Bolt of Gransax before Maliketh dies", hours: 0.5, tags: ["missable"], when: "Before defeating Maliketh in Crumbling Farum Azula.", note: "The spear is in Leyndell, Royal Capital. After Maliketh falls, the capital becomes the Ashen Capital and the weapon is gone for that save, which also blocks the Legendary Armaments trophy unless another player drops one to you. A path to it opens once you beat Godfrey and unlock the Erdtree Sanctuary grace: go west, take the elevator down, pass two Perfumers, and jump onto the giant spear." },
+      { id: "m2", title: "Keep Fia, the Deathbed Companion, alive", hours: 0, tags: ["missable"], when: "Until you beat Lichdragon Fortissax.", note: "Fortissax is tied to Fia. After the Erdtree burns she moves to Deeproot Depths, where the fight is set up. Killing her first can cost you that boss trophy for the playthrough." },
+      { id: "m3", title: "Finish Ranni's quest and never harm her", hours: 4, tags: ["missable", "spoiler"], when: "Her quest must be finished before the final fight, and she must be alive.", note: "The Dark Moon Greatsword is the end of her questline and the Age of the Stars ending depends on it. Killing the questgiver, or taking another ending first, closes the Age of the Stars route on that save." },
+      { id: "m4", title: "Take only one ending per save", hours: 0.1, tags: ["missable"], when: "After the final boss, before touching the statue.", note: "Resting at the fractured grace after the final boss is safe. The statue triggers the ending. Back up the save first, then restore it between endings." },
+      { id: "m5", title: "Take the Frenzied Flame only after the other endings are secured", hours: 0.5, tags: ["missable", "spoiler"], when: "Do the last step only after your Elden Lord and Age of the Stars endings are done.", note: "Taking the Three Fingers' flame cancels the other two endings on that save. You can prepare the route earlier, but hold off on the final step in the Subterranean Shunning-Grounds until you have the other two." }
     ]},
     { kind: "cleanup", tasks: [
-      { id: "c1", title: "Defeat Rykard", hours: 2.5, tags: [], note: "A required demigod hiding in a volcano manor. Not on the main route, so it is easy to forget." },
-      { id: "c2", title: "Defeat Malenia", hours: 4, tags: [], note: "The toughest optional fight for most players. Come back stronger, with a plan for her healing." },
-      { id: "c3", title: "Defeat Mohg", hours: 3, tags: [], note: "Lives in a hidden palace reached through the late-game. Another required demigod trophy." },
-      { id: "c4", title: "Defeat the ancient dragon lord", hours: 2, tags: ["spoiler"], note: "A secret boss tucked away in the floating ruins. Worth a trophy and a good story beat." },
-      { id: "c5", title: "Defeat Fortissax", hours: 2, tags: [], note: "Reached through the dream area that Fia opens. Do this while she is still alive." },
-      { id: "c6", title: "Collect all nine legendary weapons", hours: 6, tags: [], note: "Each one is tied to a different boss, chest or quest. Keep a checklist and tick them off as you go." },
-      { id: "c7", title: "Collect all six legendary spirit ashes", hours: 3, tags: [], note: "Drops from certain bosses, plus one from a hidden chest. Check each spirit's description in your inventory." },
-      { id: "c8", title: "Collect all seven legendary spells", hours: 3, tags: [], note: "A mix of drops, purchases and chests across the map, covering both sorcery and incantations." },
-      { id: "c9", title: "Collect every legendary talisman", hours: 2, tags: [], note: "The trophy text lists them. Several come from bosses you will already be fighting." },
-      { id: "c10", title: "Bronze sweep", hours: 1, tags: [], note: "Open the trophy list in the game and tick off whatever is left. Most of the bronze trophies arrive on their own as you play." }
+      { id: "c1", title: "Unlock the Haligtree route and defeat Malenia and Loretta", hours: 6, tags: [], note: "Reaching the Haligtree needs both halves of the Haligtree Secret Medallion, one from the Albinauric side and one from Castle Sol. Miquella's Haligtree has Loretta, Knight of the Haligtree, and Elphael below it has Shardbearer Malenia, the hardest fight on the list for most players." },
+      { id: "c2", title: "Defeat Mohg, Lord of Blood, and Mohg, the Omen", hours: 4, tags: [], note: "Shardbearer Mohg is in Mohgwyn Palace, entered through a blood-marked portal in the west Mountaintops. Mohg, the Omen is in the Subterranean Shunning-Grounds under Leyndell, which is also where the Frenzied Flame path starts." },
+      { id: "c3", title: "Defeat Lichdragon Fortissax", hours: 2, tags: [], note: "Reach Deeproot Depths through the coffin by the Great Waterfall Basin grace after the Valiant Gargoyles, and fight in the dream Fia sets up. Only possible once the Erdtree has burned." },
+      { id: "c4", title: "Sweep any remaining boss trophies", hours: 2, tags: [], note: "Open the trophy list and compare it with the Boss trophies section. Most bosses stay available after the ending as long as you decline New Game Plus." },
+      { id: "c5", title: "Collect the nine legendary armaments", hours: 4, tags: [], note: "Each one has a fixed source: a boss drop, a chest or a quest step. The full list is in the Legendary Armaments section." },
+      { id: "c6", title: "Collect the six legendary ashen remains", hours: 2.5, tags: [], note: "Mostly boss drops and chests. Weapons that come from boss remembrances do not count towards the weapon trophy." },
+      { id: "c7", title: "Collect the seven legendary sorceries and incantations", hours: 2.5, tags: [], note: "A mix of chests, NPCs and boss drops. Other players cannot drop these for you." },
+      { id: "c8", title: "Collect the eight legendary talismans", hours: 2.5, tags: [], note: "One needs a Stonesword Key and one is only reachable in the Ashen Capital. See the Talismans list." },
+      { id: "c9", title: "Check the trophy list and finish the bronze stragglers", hours: 1, tags: [], note: "Open the in-game trophy list and confirm only the platinum remains." }
     ]},
     { kind: "grind", tasks: [
-      { id: "g1", title: "Farm upgrade stones to max one weapon", hours: 6, tags: ["grind"], note: "The one true grind. Find a good stone mine, or a spot that drops them, and settle in with a podcast." },
-      { id: "g2", title: "Farm runes for levels and stones", hours: 3, tags: ["grind"], note: "Pick any late-game spot with an easy loop. A small boost to your runes makes this much faster." }
+      { id: "g1", title: "Upgrade one armament to its highest level", hours: 6, tags: ["grind"], note: "The God-Slaying Armament trophy wants any armament at its top stage. The top-tier smithing stones are scarce, so decide on one weapon early and save the stones for it. Somber weapons have a shorter ladder." },
+      { id: "g2", title: "Farm runes if you want more levels", hours: 2, tags: ["grind"], note: "Optional. Pick a late-game spot with a quick loop and a rune-boost item." }
     ]}
   ],
   tips: [
-    "Nothing in the base game requires online play, and the expansion is not needed for the platinum. Check your own trophy list to confirm.",
-    "Use a note app or the in-game map markers to track legendary items. The game does not keep a checklist for you.",
-    "If a boss feels unfair, level up, summon a helper, or come back later. None of the required bosses are meant to be beaten on the first try."
+    "Nothing in the base game needs online play, and the expansion has no extra trophies. Always confirm on your own trophy list.",
+    "Every boss trophy can be picked up after the ending, as long as you decline New Game Plus when asked.",
+    "The game does not track legendary items for you, so keep a list."
   ]
 },
 {
@@ -160,9 +161,9 @@ window.PGG_GAMES = [
       { id: "s2", title: "Start character side content as it unlocks", hours: 0, tags: [], note: "Some side work, like certain activities, is easiest while the story is still going." }
     ]},
     { kind: "missables", blurb: "Six trophies can be lost if you take the wrong ending choice. Read this before the last few missions.", tasks: [
-      { id: "m1", title: "Pick the third option at the final choice", hours: 0, tags: ["missable", "spoiler"], note: "It keeps all three main characters alive, which keeps every missable trophy within reach after the credits." },
-      { id: "m2", title: "Do the three-character trophy before the last missions", hours: 1, tags: ["missable"], note: "One trophy needs all three main characters to take part, so finish it while the story is still open." },
-      { id: "m3", title: "Watch for the two limited-opportunity trophies", hours: 3, tags: ["missable"], note: "Two of the six only turn up in a few situations. Look up Altruist Acolyte and Wanted: Alive or Alive on your trophy list and keep a save in case you miss a chance." }
+      { id: "m1", title: "Choose Option C, Deathwish, at the final choice", hours: 0, tags: ["missable", "spoiler"], when: "At the end of the story. Make a manual save just before.", note: "It is the choice that keeps all three main characters alive, so every other trophy stays reachable after the credits." },
+      { id: "m2", title: "Do Three Man Army before the last missions", hours: 1, tags: ["missable"], when: "Before the final story missions.", note: "After Friends Reunited, call the other two, collect them in a four-door car, drive into Los Santos International Airport for a three-star wanted level and survive three minutes. Choosing Option C keeps it available after the credits." },
+      { id: "m3", title: "Earn Altruist Acolyte and Wanted: Alive or Alive", hours: 3, tags: ["missable"], when: "Before the final story missions.", note: "Both are Trevor tasks. Altruist Acolyte: give a passenger from a Hitch Lift, Domestic or Drunk Driver random event a lift to the Altruist Cult on Mount Chiliad. Wanted: Alive or Alive: finish a bail-bond job without killing the target and hand them to Maude." }
     ]},
     { kind: "cleanup", tasks: [
       { id: "c1", title: "Reach 100% game completion", hours: 25, tags: [], note: "Story missions, one character's side missions, a set of hobbies, random events, and a mixed bag of collectibles. Linking an account online shows a detailed checklist." },

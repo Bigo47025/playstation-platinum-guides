@@ -3,6 +3,7 @@ const assert = require("assert");
 global.window = {};
 const R = require("../roadmap.js");
 require("../games.js");
+require("../guides.js");
 const GAMES = window.PGG_GAMES;
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("ok   " + name); };
@@ -53,8 +54,36 @@ t("parseCustom ids are unique inside a stage", () => {
 t("parseCustom marks online lists", () => { assert.strictEqual(R.parseCustom("Win a match #online", {}).online, true); assert.strictEqual(R.parseCustom("Win a match", {}).online, false); });
 t("toMarkdown renders checkboxes, stages and heads-up", () => {
   const g = GAMES[0], first = R.allTasks(g)[0].task, md = R.toMarkdown(g, { [first.id]: true });
-  assert.ok(md.startsWith("# Elden Ring: PlayStation platinum trophy roadmap")); assert.ok(md.includes("- [x] **" + first.title + "**")); assert.ok(md.includes("- [ ] "));
-  assert.ok(md.includes("## 3. Missables")); assert.ok(md.includes("## Heads-up")); assert.ok(/progress 1\/32 \(3%\)/.test(md));
+  assert.ok(md.startsWith("# Elden Ring: PlayStation platinum trophy guide")); assert.ok(md.includes("- [x] **" + first.title + "**")); assert.ok(md.includes("- [ ] "));
+  assert.ok(md.includes("### 3. Missables") && md.includes("## Missables: when and how")); assert.ok(md.includes("## Heads-up")); assert.ok(/Progress: 1\/33 tasks \(3%\)/.test(md));
 });
 t("slug is URL-safe", () => { assert.strictEqual(R.slug("Marvel's Spider-Man!"), "marvel-s-spider-man"); assert.strictEqual(R.slug(""), "game"); });
+
+t("every game has a written guide: warnings, trophy tips and common mistakes", () => {
+  GAMES.forEach(g => { assert.ok(g.warnings.length >= 2, g.title + " warnings"); assert.ok(g.trophyTips.length >= 3, g.title + " trophy tips"); assert.ok(g.mistakes.length >= 3, g.title + " mistakes");
+    g.trophyTips.forEach(x => { assert.ok(x.name && x.tip, g.title + " tip needs name and text"); assert.ok(!x.tier || "pgsb".includes(x.tier)); }); });
+});
+t("missable tasks in the seeded games say when to act", () => {
+  GAMES.forEach(g => R.allTasks(g).filter(e => e.task.tags.includes("missable") && g.missables > 0).forEach(e => assert.ok(e.task.when, g.title + ": " + e.task.title + " lacks a 'when'")));
+});
+t("Elden Ring deep-dive facts: 9 armaments, 6 ashes, 7 spells, 8 talismans and the Bolt of Gransax warning", () => {
+  const e = GAMES.find(x => x.id === "elden-ring"), sec = id => e.sections.find(s => s.id === id);
+  assert.strictEqual(sec("armaments").items.length, 9); assert.strictEqual(sec("ashes").items.length, 6); assert.strictEqual(sec("spells").items.length, 7); assert.strictEqual(sec("talismans").items.length, 8);
+  assert.ok(sec("armaments").items.some(i => i.h === "Bolt of Gransax" && i.tag === "missable"));
+  ["endings", "timing", "ngplus", "bosses"].forEach(id => assert.ok(sec(id), "missing " + id));
+});
+t("Elden Ring boss list matches the 30 boss trophies", () => {
+  const e = GAMES.find(x => x.id === "elden-ring"); const names = ["Margit","Leonine Misbegotten","Godrick","Red Wolf of Radagon","Rennala","Royal Knight Loretta","Magma Wyrm Makar","Radahn","Valiant Gargoyles","Ancestor Spirit","Regal Ancestor Spirit","Mimic Tear","Dragonkin Soldier of Nokstella","Astel","Lichdragon Fortissax","Elemer of the Briar","Rykard","Godskin Noble","Godfrey","Morgott","Mohg, the Omen","Commander Niall","Fire Giant","Shardbearer Mohg","Loretta, Knight of the Haligtree","Malenia","Godskin Duo","Maliketh","Placidusax","Hoarah Loux"];
+  const text = e.sections.find(s => s.id === "bosses").items.map(i => i.t).join(" ");
+  names.forEach(n => assert.ok(text.includes(n), "boss list lacks " + n)); assert.strictEqual(names.length, 30);
+});
+t("buildGuide turns the form into a full guide", () => {
+  const g = R.buildGuide({ title: "Mine", difficulty: 4, hoursMin: 10, hoursMax: 20, online: true, tp: 1, tg: 1, ts: 2, tb: 3, summary: "short", warnings: "missable: careful\nplain note", roadmap: "story: A | n | 3 | start\nmissable: B | how | 1 | before boss", tips: "Hard | g | do this\nEasy | | tip", mistakes: "oops", sections: "## S\nintro\n- H | T" });
+  assert.deepStrictEqual(g.hours, [10, 20]); assert.deepStrictEqual(g.trophies, { p: 1, g: 1, s: 2, b: 3 }); assert.strictEqual(g.online, true);
+  assert.deepStrictEqual(g.warnings, [{ tag: "missable", text: "careful" }, { tag: "info", text: "plain note" }]);
+  assert.strictEqual(g.trophyTips[0].tier, "g"); assert.strictEqual(g.trophyTips[1].tier, ""); assert.strictEqual(g.sections[0].items[0].h, "H"); assert.strictEqual(g.missables, 1);
+  const m = g.stages.find(s => s.kind === "missables").tasks[0]; assert.strictEqual(m.when, "before boss");
+  const md = R.toMarkdown(g, {}); ["## Overview", "## Roadmap", "## Missables: when and how", "## Tips for the tricky trophies", "## Common mistakes", "## S", "_When:_ before boss"].forEach(x => assert.ok(md.includes(x), "markdown lacks " + x));
+});
+t("buildGuide copes with an empty form", () => { const g = R.buildGuide({}); assert.strictEqual(R.allTasks(g).length, 0); assert.strictEqual(g.trophies, null); assert.ok(g.summary); });
 console.log("\n" + n + " tests passed");

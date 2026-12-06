@@ -53,7 +53,7 @@
         nav.appendChild(wrap);
       } else nav.appendChild(b);
     });
-    nav.appendChild(h("button", { class: "gcard new", type: "button", id: "newBtn", onclick: function () { openBuilder(); } }, [h("h3", { text: "+ Build your own" }), h("p", { text: "Paste a trophy list" })]));
+    nav.appendChild(h("button", { class: "gcard new", type: "button", id: "newBtn", onclick: function () { openBuilder(); } }, [h("h3", { text: "+ Write your own guide" }), h("p", { text: "Any PlayStation game" })]));
   }
 
   function choose(id) {
@@ -90,7 +90,7 @@
     var head = h("div", { class: "ghead" }, [
       h("div", {}, [
         h("h2", { text: g.title }),
-        h("div", { class: "meta" }, [h("span", { class: "pill", text: g.platform }), g.showcase ? h("span", { class: "pill gold", text: "Showcase guide · Platinum earned" }) : null, h("span", { class: "pill", text: g.custom ? "Custom trophy roadmap" : "PlayStation trophy roadmap" })]),
+        h("div", { class: "meta" }, [h("span", { class: "pill", text: g.platform }), g.showcase ? h("span", { class: "pill gold", text: "Showcase guide · Platinum earned" }) : null, h("span", { class: "pill", text: g.custom ? "Player-written guide" : "PlayStation trophy guide" })]),
         h("p", { class: "summary", text: g.summary })
       ]),
       h("div", { class: "ringbox" }, [ring, h("div", { class: "left" }, [h("b", { id: "hLeft", text: "" }), h("span", { text: "hours left (est.)" }), h("div", { class: "won", text: "Platinum unlocked!" })])])
@@ -116,8 +116,21 @@
       h("button", { class: "btn", type: "button", id: "copyBtn", onclick: copyMd }, "Copy Markdown"),
       h("button", { class: "btn", type: "button", id: "mdBtn", onclick: function () { download(".md", "text/markdown", R.toMarkdown(g, checked)); } }, "Save .md"),
       h("button", { class: "btn", type: "button", id: "jsonBtn", onclick: function () { download(".json", "application/json", JSON.stringify({ app: "platinum-guide-generator", version: 1, game: g, checked: checked }, null, 2)); } }, "Export .json"),
+      g.custom && g.source && typeof g.source === "object" ? h("button", { class: "btn", type: "button", id: "editBtn", onclick: function () { openBuilder(g); } }, "Edit guide") : null,
       h("button", { class: "btn danger", type: "button", id: "resetBtn", onclick: reset }, "Reset")
     ]));
+
+    if (g.warnings && g.warnings.length) root.appendChild(h("div", { class: "warns", id: "g-overview" }, [h("h3", { text: "Before you start" }), h("ul", {}, g.warnings.map(function (w) { return h("li", { class: w.tag }, [h("span", { class: "chip " + (w.tag === "missable" ? "missable" : "info"), text: w.tag === "missable" ? "missable" : "note" }), w.text]); }))]));
+    var navItems = [["g-overview", "Overview", g.warnings && g.warnings.length], ["g-missables", "Missables", true], ["g-roadmap", "Roadmap", true], ["g-tips", "Trophy tips", g.trophyTips && g.trophyTips.length], ["g-mistakes", "Common mistakes", g.mistakes && g.mistakes.length]];
+    (g.sections || []).forEach(function (s) { navItems.push(["g-" + s.id, s.title.replace(/\s*\(.*\)$/, ""), true]); });
+    root.appendChild(h("nav", { class: "gnav no-print", "aria-label": "Guide sections" }, navItems.filter(function (n) { return n[2]; }).map(function (n) { return h("a", { href: "#" + n[0], onclick: function (e) { e.preventDefault(); var t = document.getElementById(n[0]); if (t) { if (t.tagName === "DETAILS") t.open = true; t.scrollIntoView({ behavior: "smooth", block: "start" }); } } }, n[1]); })));
+
+    var missTasks = R.allTasks(g).filter(function (e) { return (e.task.tags || []).indexOf("missable") > -1; });
+    var missBox = h("div", { class: "glance", id: "g-missables" }, [h("h3", { text: "Missables at a glance" })]);
+    if (missTasks.length) missBox.appendChild(h("ul", {}, missTasks.map(function (e) { return h("li", {}, [h("b", { text: e.task.title }), e.task.when ? h("span", { class: "when", text: e.task.when }) : null]); })));
+    else missBox.appendChild(h("p", { class: "none", text: "No missable trophies in this guide. Check the roadmap for anything that gets harder later." }));
+    root.appendChild(missBox);
+    root.appendChild(h("h2", { class: "sec", id: "g-roadmap", text: "Step-by-step roadmap" }));
 
     var tl = h("ol", { class: "timeline" });
     R.stageList(g).forEach(function (s, i) {
@@ -133,6 +146,20 @@
       ]));
     });
     root.appendChild(tl);
+    if (g.trophyTips && g.trophyTips.length) {
+      root.appendChild(h("h2", { class: "sec", id: "g-tips", text: "Tips for the tricky trophies" }));
+      root.appendChild(h("div", { class: "tipgrid" }, g.trophyTips.map(function (x) {
+        return h("div", { class: "tip" + (x.tier ? " tier-" + x.tier : "") }, [h("div", { class: "tname" }, [x.tier ? (function () { var s = cup(x.tier === "p" ? "#cupP" : "#cup"); s.setAttribute("class", "ticon"); return s; })() : null, h("b", { text: x.name }), x.tier ? h("em", { text: R.TIER_NAME[x.tier] }) : null]), h("p", { text: x.tip })]);
+      })));
+    }
+    if (g.mistakes && g.mistakes.length) root.appendChild(h("div", { class: "mistakes", id: "g-mistakes" }, [h("h3", { text: "Common mistakes" }), h("ul", {}, g.mistakes.map(function (m) { return h("li", { text: m }); }))]));
+    (g.sections || []).forEach(function (s, i) {
+      var d = h("details", { class: "deep", id: "g-" + s.id }, [h("summary", {}, [h("span", { text: s.title }), h("small", { text: s.items.length + " entries" })]),
+        s.intro ? h("p", { class: "intro", text: s.intro }) : null,
+        h("dl", {}, s.items.map(function (it) { return h("div", { class: "di" }, [h("dt", {}, [it.h || "", it.tag ? h("span", { class: "chip " + (it.tag === "missable" ? "missable" : "online"), text: it.tag }) : null]), h("dd", { text: it.t })]); }))]);
+      if (i === 0) d.setAttribute("open", "");
+      root.appendChild(d);
+    });
     if (g.tips && g.tips.length) root.appendChild(h("div", { class: "tips" }, [h("h3", { text: "Heads-up" }), h("ul", {}, g.tips.map(function (t) { return h("li", { text: t }); }))]));
     root.appendChild(h("p", { class: "printonly", text: "Printed from Platinum Guide Generator (unofficial fan tool). Confirm trophy requirements on your console." }));
     applyNotes(); update();
@@ -150,8 +177,9 @@
     var chips = (t.tags || []).map(function (x) { return h("span", { class: "chip " + x, text: x }); });
     var hasSpoiler = (t.tags || []).indexOf("spoiler") > -1;
     var note = t.note ? h("p", { class: "note", "data-spoiler": hasSpoiler ? "1" : null, text: t.note }) : null;
+    var when = t.when ? h("p", { class: "when-line" }, [h("b", { text: "When: " }), t.when]) : null;
     return h("li", { class: "task", "data-id": t.id }, [cb, h("div", {}, [
-      h("div", { class: "tline" }, [h("label", { class: "ttitle", for: "task-" + t.id, text: t.title }), chips, t.hours ? h("span", { class: "hrs", text: "~" + t.hours + "h" }) : null]), note])]);
+      h("div", { class: "tline" }, [h("label", { class: "ttitle", for: "task-" + t.id, text: t.title }), chips, t.hours ? h("span", { class: "hrs", text: "~" + t.hours + "h" }) : null]), when, note])]);
   }
 
   function applyNotes() {
@@ -208,35 +236,52 @@
     if (current.id === id) choose(SEED[0].id); else renderPicker();
   }
 
-  /* ---------- builder ---------- */
-  var EXAMPLE = "prep: Check which difficulty the trophies need | Some games lock trophies to one setting | 0.2\nstory: Finish the campaign | Take your time, no rush | 12\nstory: Beat the final boss #spoiler | Save before the fight | 1\nDon't skip the secret ending #missable | It only appears once per save | 1\nFind all 40 collectibles | Use a map | 6\nWin 25 ranked matches #grind | About an hour a night | 10 #online";
+  /* ---------- "write your own guide" ---------- */
+  var EX = {
+    title: "My Example Game", platform: "PS5", difficulty: 4, hoursMin: 25, hoursMax: 35, playthroughs: "1", online: false, tp: 1, tg: 1, ts: 6, tb: 20,
+    summary: "A relaxed platinum. One missable ending and a long collectible hunt, but nothing needs skill.",
+    warnings: "missable: The secret ending can only be seen on your first playthrough.\ninfo: No trophy is tied to difficulty.",
+    roadmap: "prep: Check which difficulty the trophies need | Some games lock trophies to one setting | 0.2\nstory: Finish the campaign | Take your time, no rush | 12\nstory: Beat the final boss #spoiler | Save before the fight | 1\nmissable: Choose the secret ending | Pick the third option at the final choice | 0.5 | Before the last mission\ncleanup: Find all 40 collectibles | Use a map | 6\ngrind: Win 25 ranked matches | About an hour a night | 10 | Any time after the tutorial #online",
+    tips: "Secret Ending | g | Make a manual save before the last choice so you can try both paths.\nCollector | s | Use the map markers, and clear one region at a time.",
+    mistakes: "Skipping the manual save before the final choice.\nSpending upgrade points before you know the build.",
+    sections: "## Collectibles\nWhere the 40 items hide.\n- Region 1 | 10 items near the first town.\n- Region 2 | 12 items, three need a key."
+  };
+  var FIELDS = ["title", "platform", "difficulty", "hoursMin", "hoursMax", "playthroughs", "tp", "tg", "ts", "tb", "summary", "warnings", "roadmap", "tips", "mistakes", "sections"];
+  var fid = function (k) { return $("#b-" + k); };
   var dlg = $("#builder");
+  function fillForm(src) {
+    src = src || {};
+    FIELDS.forEach(function (k) { var el = fid(k); if (el) el.value = src[k] != null ? src[k] : (k === "platform" ? "PS4 / PS5" : k === "difficulty" ? 5 : k === "playthroughs" ? "1" : ""); });
+    fid("online").checked = !!src.online; $("#bDiffOut").textContent = fid("difficulty").value; countHint();
+  }
+  function readForm() { var f = {}; FIELDS.forEach(function (k) { f[k] = fid(k).value; }); f.online = fid("online").checked; return f; }
   function openBuilder(edit) {
-    editingId = edit ? edit.id : null;
-    $("#bTitle").value = edit ? edit.title : ""; $("#bDiff").value = edit ? edit.difficulty : 5; $("#bDiffOut").textContent = $("#bDiff").value;
-    $("#bText").value = edit && edit.source ? edit.source : ""; countHint();
+    editingId = edit && edit.custom ? edit.id : null;
+    fillForm(edit && edit.source && typeof edit.source === "object" ? edit.source : null);
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-    $("#bTitle").focus();
+    fid("title").focus();
   }
   function closeBuilder() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
   function countHint() {
-    var g = R.parseCustom($("#bText").value, { title: $("#bTitle").value });
-    var n = R.allTasks(g).length; $("#bCount").textContent = n ? n + " task" + (n === 1 ? "" : "s") + " in " + g.stages.length + " stage" + (g.stages.length === 1 ? "" : "s") + ", about " + g.hours[0] + "–" + g.hours[1] + " hours." : "Add at least one line to create a roadmap.";
+    var g = R.buildGuide(readForm()), n = R.allTasks(g).length;
+    $("#bCount").textContent = n ? n + " roadmap task" + (n === 1 ? "" : "s") + " in " + g.stages.length + " stage" + (g.stages.length === 1 ? "" : "s") + ", " + g.trophyTips.length + " trophy tip" + (g.trophyTips.length === 1 ? "" : "s") + ", " + g.sections.length + " extra section" + (g.sections.length === 1 ? "" : "s") + "." : "Add at least one roadmap line to create a guide.";
     return n;
   }
   function addCustom(g) {
-    custom.push(g); save(K.custom, custom); choose(g.id);
+    if (editingId) { var i = custom.findIndex(function (x) { return x.id === editingId; }); if (i > -1) { g.id = editingId; custom[i] = g; } else custom.push(g); }
+    else custom.push(g);
+    save(K.custom, custom); choose(g.id);
   }
-  $("#bText").addEventListener("input", countHint); $("#bTitle").addEventListener("input", countHint);
-  $("#bDiff").addEventListener("input", function () { $("#bDiffOut").textContent = this.value; });
-  $("#bExample").addEventListener("click", function () { $("#bText").value = EXAMPLE; if (!$("#bTitle").value) $("#bTitle").value = "My example game"; countHint(); });
+  FIELDS.forEach(function (k) { var el = fid(k); if (el) el.addEventListener("input", countHint); });
+  fid("difficulty").addEventListener("input", function () { $("#bDiffOut").textContent = this.value; });
+  $("#bExample").addEventListener("click", function () { fillForm(EX); });
   $("#builderClose").addEventListener("click", closeBuilder); $("#bCancel").addEventListener("click", closeBuilder);
   $("#builderForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var title = $("#bTitle").value.trim() || "My game", text = $("#bText").value;
-    if (!countHint()) { $("#bText").focus(); return; }
-    var g = R.parseCustom(text, { title: title, difficulty: $("#bDiff").value }); g.source = text;
-    closeBuilder(); addCustom(g); toast("Roadmap created");
+    if (!countHint()) { fid("roadmap").focus(); return; }
+    var f = readForm(); f.title = f.title.trim() || "My game";
+    var g = R.buildGuide(f);
+    closeBuilder(); addCustom(g); toast(editingId ? "Guide updated" : "Guide created"); editingId = null;
   });
   $("#bImport").addEventListener("change", function () {
     var f = this.files[0], input = this; if (!f) return;

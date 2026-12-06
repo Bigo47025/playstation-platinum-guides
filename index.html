@@ -27,7 +27,7 @@
     <section class="hero no-print">
       <p class="eyebrow">PlayStation trophy roadmaps · PS4 &amp; PS5</p>
       <h1>Plan your next <span class="plat">Platinum trophy</span></h1>
-      <p class="lede">Pick a PlayStation game, or build a roadmap from your own trophy list. You get stages, missable warnings, a checklist that remembers your progress, and an hours estimate that updates as you tick things off.</p>
+      <p class="lede">Read a full guide for a PlayStation game, or write your own. Each one has a step-by-step roadmap, missables with when and how to avoid them, tips for the tricky trophies, common mistakes, and a checklist that remembers your progress.</p>
       <ul class="tiers" aria-label="Trophy tiers"><li class="tier-p"><svg><use href="#cupP"/></svg>Platinum</li><li class="tier-g"><svg><use href="#cup"/></svg>Gold</li><li class="tier-s"><svg><use href="#cup"/></svg>Silver</li><li class="tier-b"><svg><use href="#cup"/></svg>Bronze</li></ul>
     </section>
 
@@ -38,25 +38,45 @@
 
   <dialog id="builder" class="builder no-print">
     <form method="dialog" id="builderForm">
-      <header><h2>Build your own roadmap</h2><button type="button" class="x" id="builderClose" aria-label="Close">×</button></header>
-      <label class="field"><span>Game name</span><input id="bTitle" type="text" maxlength="80" placeholder="Name of the game"></label>
-      <div class="field two">
-        <label><span>Difficulty (1 to 10) <b id="bDiffOut">5</b></span><input id="bDiff" type="range" min="1" max="10" value="5"></label>
+      <header><h2>Write your own guide</h2><button type="button" class="x" id="builderClose" aria-label="Close">×</button></header>
+      <p class="sub">Fill in whatever you know. Everything except one roadmap line is optional. You can export the finished guide as Markdown, print it, or save it as JSON.</p>
+      <div class="scroll">
+      <label class="field"><span>Game name</span><input id="b-title" type="text" maxlength="80" placeholder="Name of the game"></label>
+      <div class="field grid2">
+        <label><span>Platform</span><input id="b-platform" type="text" maxlength="30" value="PS4 / PS5"></label>
+        <label><span>Playthroughs needed</span><input id="b-playthroughs" type="text" maxlength="60" value="1"></label>
       </div>
-      <label class="field"><span>Your trophies and tasks, one per line</span>
-        <textarea id="bText" rows="10" spellcheck="false" placeholder="story: Finish the main campaign | Any difficulty | 12&#10;Find all 40 collectibles | Use the map | 6&#10;Win a ranked match #grind&#10;Don't skip the secret ending #missable"></textarea></label>
-      <details class="help"><summary>How the lines are read</summary>
-        <p>Each line is <code>stage: title | note | hours</code>. Everything after the title is optional.</p>
-        <ul><li>Stage words: <code>prep</code>, <code>story</code>, <code>missable</code>, <code>cleanup</code>, <code>grind</code>. No stage means cleanup.</li>
+      <div class="field"><label><span>Difficulty (1 to 10) <b id="bDiffOut">5</b></span><input id="b-difficulty" type="range" min="1" max="10" step="0.5" value="5"></label></div>
+      <div class="field grid4">
+        <label><span>Hours (low)</span><input id="b-hoursMin" type="number" min="1" max="2000" placeholder="25"></label>
+        <label><span>Hours (high)</span><input id="b-hoursMax" type="number" min="1" max="2000" placeholder="40"></label>
+        <label class="chk"><input id="b-online" type="checkbox"><span>Needs online play</span></label>
+      </div>
+      <div class="field grid4">
+        <label><span>Platinum</span><input id="b-tp" type="number" min="0" max="1" placeholder="1"></label>
+        <label><span>Gold</span><input id="b-tg" type="number" min="0" max="99" placeholder="0"></label>
+        <label><span>Silver</span><input id="b-ts" type="number" min="0" max="999" placeholder="0"></label>
+        <label><span>Bronze</span><input id="b-tb" type="number" min="0" max="999" placeholder="0"></label>
+      </div>
+      <label class="field"><span>Overview: what makes this platinum easy or hard?</span><textarea id="b-summary" rows="3" maxlength="600" placeholder="A few sentences in your own words"></textarea></label>
+      <label class="field"><span>Warnings, one per line (start with <code>missable:</code> or <code>info:</code>)</span><textarea id="b-warnings" rows="3" spellcheck="false" placeholder="missable: Do X before Y&#10;info: No online needed"></textarea></label>
+      <label class="field"><span>Roadmap, one task per line</span><textarea id="b-roadmap" rows="9" spellcheck="false" placeholder="story: Finish the campaign | Any difficulty | 12&#10;missable: Pick the right ending | Save first | 0.5 | Before the last mission&#10;cleanup: Find all collectibles | Use a map | 6"></textarea></label>
+      <details class="help"><summary>How roadmap lines are read</summary>
+        <p>Each line is <code>stage: title | how or note | hours | when</code>. Only the title is required.</p>
+        <ul><li>Stages: <code>prep</code>, <code>story</code>, <code>missable</code>, <code>cleanup</code>, <code>grind</code>. With no stage, a line goes to Cleanup.</li>
         <li>Add <code>#missable</code>, <code>#grind</code>, <code>#spoiler</code> or <code>#online</code> anywhere on the line.</li>
-        <li>A line with <code>#missable</code> and no stage goes to Missables.</li></ul></details>
+        <li>The last field, <b>when</b>, shows as a "When:" line, great for missables.</li></ul></details>
+      <label class="field"><span>Tips for tricky trophies: <code>trophy name | p/g/s/b | tip</code> (tier optional)</span><textarea id="b-tips" rows="4" spellcheck="false" placeholder="Secret Ending | g | Save before the last choice"></textarea></label>
+      <label class="field"><span>Common mistakes, one per line</span><textarea id="b-mistakes" rows="3" spellcheck="false" placeholder="Forgetting to save before the final choice"></textarea></label>
+      <label class="field"><span>Extra sections (optional): <code>## Title</code>, an intro line, then <code>- heading | text</code> lines</span><textarea id="b-sections" rows="5" spellcheck="false" placeholder="## Collectibles&#10;Where everything hides.&#10;- Region 1 | 10 items near town"></textarea></label>
+      </div>
       <p class="hint" id="bCount"></p>
       <div class="actions">
         <button type="button" id="bExample">Fill an example</button>
         <label class="filebtn">Import .json<input type="file" id="bImport" accept="application/json,.json"></label>
         <span class="grow"></span>
         <button type="button" id="bCancel">Cancel</button>
-        <button type="submit" class="primary" id="bSave">Create roadmap</button>
+        <button type="submit" class="primary" id="bSave">Create guide</button>
       </div>
     </form>
   </dialog>
@@ -68,6 +88,7 @@
 
   <script src="roadmap.js"></script>
   <script src="games.js"></script>
+  <script src="guides.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
