@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platinum Guide Generator · PlayStation trophy roadmaps</title>
+  <meta name="description" content="PlayStation platinum trophy roadmaps for PS4 and PS5 games: stages, missable warnings, Bronze, Silver, Gold and Platinum counts, a checklist that saves your progress, hours and difficulty, and print or export. Unofficial fan project.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v3.2c0 3.4-2.3 6.1-5.3 6.7V16h2.8c.6 0 1 .4 1 1v1.5H7.5V17c0-.6.4-1 1-1h2.8v-3.1C8.3 12.3 6 9.6 6 6.2V3Z" fill="currentColor"/><path d="M6 4.5H3.6c-.3 0-.6.3-.6.6 0 2.4 1.7 4.4 3.9 4.7M18 4.5h2.4c.3 0 .6.3.6.6 0 2.4-1.7 4.4-3.9 4.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="7" y="19.5" width="10" height="1.8" rx=".9" fill="currentColor"/></symbol>
+      <symbol id="cupP" viewBox="0 0 24 24"><use href="#cup"/><path d="M12 4.6l1.1 2.3 2.5.3-1.9 1.7.5 2.5-2.2-1.3-2.2 1.300.5-2.500-1.900-1.700 2.500-.3z" fill="#0b1020" opacity=".78"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site no-print">
+    <div class="wrap bar">
+      <a class="brand" href="./"><svg class="logo"><use href="#cup"/></svg><span>Platinum Guide Generator</span></a>
+      <span class="saved">PlayStation trophy roadmaps · saved on this device</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero no-print">
+      <p class="eyebrow">PlayStation trophy roadmaps · PS4 &amp; PS5</p>
+      <h1>Plan your next <span class="plat">Platinum trophy</span></h1>
+      <p class="lede">Pick a PlayStation game, or build a roadmap from your own trophy list. You get stages, missable warnings, a checklist that remembers your progress, and an hours estimate that updates as you tick things off.</p>
+      <ul class="tiers" aria-label="Trophy tiers"><li class="tier-p"><svg><use href="#cupP"/></svg>Platinum</li><li class="tier-g"><svg><use href="#cup"/></svg>Gold</li><li class="tier-s"><svg><use href="#cup"/></svg>Silver</li><li class="tier-b"><svg><use href="#cup"/></svg>Bronze</li></ul>
+    </section>
+
+    <nav class="games no-print" id="games" aria-label="Choose a game"></nav>
+
+    <article id="game" class="game"></article>
+  </main>
+
+  <dialog id="builder" class="builder no-print">
+    <form method="dialog" id="builderForm">
+      <header><h2>Build your own roadmap</h2><button type="button" class="x" id="builderClose" aria-label="Close">×</button></header>
+      <label class="field"><span>Game name</span><input id="bTitle" type="text" maxlength="80" placeholder="Name of the game"></label>
+      <div class="field two">
+        <label><span>Difficulty (1 to 10) <b id="bDiffOut">5</b></span><input id="bDiff" type="range" min="1" max="10" value="5"></label>
+      </div>
+      <label class="field"><span>Your trophies and tasks, one per line</span>
+        <textarea id="bText" rows="10" spellcheck="false" placeholder="story: Finish the main campaign | Any difficulty | 12&#10;Find all 40 collectibles | Use the map | 6&#10;Win a ranked match #grind&#10;Don't skip the secret ending #missable"></textarea></label>
+      <details class="help"><summary>How the lines are read</summary>
+        <p>Each line is <code>stage: title | note | hours</code>. Everything after the title is optional.</p>
+        <ul><li>Stage words: <code>prep</code>, <code>story</code>, <code>missable</code>, <code>cleanup</code>, <code>grind</code>. No stage means cleanup.</li>
+        <li>Add <code>#missable</code>, <code>#grind</code>, <code>#spoiler</code> or <code>#online</code> anywhere on the line.</li>
+        <li>A line with <code>#missable</code> and no stage goes to Missables.</li></ul></details>
+      <p class="hint" id="bCount"></p>
+      <div class="actions">
+        <button type="button" id="bExample">Fill an example</button>
+        <label class="filebtn">Import .json<input type="file" id="bImport" accept="application/json,.json"></label>
+        <span class="grow"></span>
+        <button type="button" id="bCancel">Cancel</button>
+        <button type="submit" class="primary" id="bSave">Create roadmap</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="wrap foot">
+    <p><b>Unofficial fan project.</b> Not affiliated with, endorsed by, or connected to Sony Interactive Entertainment or any game publisher. &ldquo;PlayStation&rdquo;, &ldquo;PS4&rdquo;, &ldquo;PS5&rdquo; and game names are trademarks of their owners and appear only to say which games the guides are about. The tier icons are our own drawings. Game and platform names belong to their owners. All guide text here is original. Difficulty and hours are rough estimates, and trophy rules can change with updates, so always confirm on your own console's trophy list.</p>
+    <p><a href="https://github.com/Bigo47025/platinum-guide-generator">Source code</a> · MIT license</p>
+  </footer>
+
+  <script src="roadmap.js"></script>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
