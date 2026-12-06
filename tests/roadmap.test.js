@@ -1,9 +1,9 @@
 // Run with: node tests/roadmap.test.js
 const assert = require("assert");
 global.window = {};
-const R = require("../roadmap.js");
-require("../games.js");
-require("../guides.js");
+const R = require("../assets/js/roadmap.js");
+require("../assets/js/games.js");
+require("../assets/js/guides.js");
 const GAMES = window.PGG_GAMES;
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("ok   " + name); };
