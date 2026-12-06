@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#0d1117">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="expect" href="#ready-mark" blocking="render">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,6 +41,7 @@
       <ul class="tiers" aria-label="Trophy tiers"><li class="tier-p"><svg><use href="#cupP"/></svg>Platinum</li><li class="tier-g"><svg><use href="#cup"/></svg>Gold</li><li class="tier-s"><svg><use href="#cup"/></svg>Silver</li><li class="tier-b"><svg><use href="#cup"/></svg>Bronze</li></ul>
     </section>
 
+    <h2 class="sr-only">Choose a game</h2>
     <nav class="games no-print" id="games" aria-label="Choose a game"></nav>
 
     <article id="game" class="game"></article>
@@ -99,5 +101,6 @@
   <script src="assets/js/games.js"></script>
   <script src="assets/js/guides.js"></script>
   <script src="assets/js/app.js"></script>
+  <div id="ready-mark" hidden></div>
 </body>
 </html>
