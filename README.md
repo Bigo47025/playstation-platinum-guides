@@ -133,4 +133,4 @@ Trophy lists and "can this be missed" facts were cross-checked against several p
 
 Released under the [MIT License](LICENSE).
 
-MIT. See [LICENSE](LICENSE).
+See [LICENSE](LICENSE).
